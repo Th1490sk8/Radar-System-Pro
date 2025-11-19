@@ -3,8 +3,8 @@
 #include <ESP32Servo.h>
 
 // Configurações WiFi
-const char* ssid = "3M_2Ghz";
-const char* password = "SENHA_REMOVIDA";
+const char* ssid = "xxxxxxx";
+const char* password = "xxxxxxx";
 
 // Hardware
 const int radarServoPin = 13;
