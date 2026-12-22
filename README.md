@@ -52,7 +52,7 @@ O ESP32 move o servo 1° a cada 15 ms e faz uma medição a cada 20 ms. A págin
 { "angle": 57, "distance": 38.42, "scanDirection": 1 }
 ```
 
-A distância vem em centímetros, embora o painel mostre a letra "m" ao lado do número. O valor `0` significa que nada foi detectado.
+A distância vem em centímetros. O valor `0` significa que nada foi detectado.
 
 ## Licença
 

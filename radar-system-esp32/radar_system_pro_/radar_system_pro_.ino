@@ -380,7 +380,7 @@ const char htmlPage[] PROGMEM = R"rawliteral(
                 </div>
                 <div class="data-item">
                     <div class="data-label">Distância</div>
-                    <div class="data-value" id="distanceValue">0.0m</div>
+                    <div class="data-value" id="distanceValue">0.0 cm</div>
                 </div>
                 <div class="data-item">
                     <div class="data-label">Velocidade</div>
@@ -532,7 +532,7 @@ const char htmlPage[] PROGMEM = R"rawliteral(
         function updateUI(data, latency) {
             // Atualizar informações básicas
             document.getElementById('angleValue').textContent = data.angle + '°';
-            document.getElementById('distanceValue').textContent = data.distance.toFixed(1) + 'm';
+            document.getElementById('distanceValue').textContent = data.distance.toFixed(1) + ' cm';
             document.getElementById('latencyValue').textContent = latency;
             
             // Calcular velocidade angular
@@ -579,7 +579,12 @@ const char htmlPage[] PROGMEM = R"rawliteral(
             
             let threatPercent, levelText, levelColor;
             
-            if (distance > 0 && distance < 30) {
+            // distance <= 0 significa que nada foi detectado
+            if (distance <= 0) {
+                threatPercent = 10;
+                levelText = 'BAIXO';
+                levelColor = '#00ff88';
+            } else if (distance < 30) {
                 threatPercent = 100;
                 levelText = 'CRÍTICO';
                 levelColor = '#ff2a6d';
